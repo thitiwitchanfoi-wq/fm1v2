@@ -1,0 +1,1483 @@
+:root{
+  --brand-green: #1e8f4a;
+  --bg-light: #f9f9f9;
+  --bg-surface: #ffffff;
+  --text-dark: #0f0f0f;
+  
+  /* YouTube Dark Mode Colors */
+  --yt-bg: #0f0f0f;
+  --yt-surface: #181818;
+  --yt-surface-secondary: #212121;
+  --yt-surface-hover: #272727;
+  --yt-surface-active: #303030;
+  --yt-border: #3f3f3f;
+  --yt-text: #f1f1f1;
+  --yt-text-secondary: #aaaaaa;
+  --yt-accent: #3ea6ff;
+  --yt-accent-hover: #65b8ff;
+  --yt-red: #ff0000;
+  --yt-red-hover: #cc0000;
+  --yt-success: #0f9d58;
+}
+
+/* Base font and transitions */
+body{
+  font-family: 'Kanit', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 50%, #E0F6FF 100%);
+  color: var(--text-dark);
+  transition: background-color .2s ease, color .2s ease;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Light mode surfaces */
+.card, .table thead th, .navbar, .modal-content{
+  background: var(--bg-surface);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+/* YouTube Dark Mode - Main Background */
+.dark-mode{
+  background: var(--yt-bg) !important;
+  color: var(--yt-text) !important;
+}
+
+/* YouTube Dark Mode - Cards & Surfaces */
+.dark-mode .card{ 
+  background: var(--yt-surface); 
+  border-color: var(--yt-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .card:hover {
+  border-color: var(--yt-surface-hover);
+}
+
+/* YouTube Dark Mode - Navbar */
+.dark-mode .navbar{ 
+  background: var(--yt-surface);
+  border-bottom: 1px solid var(--yt-border);
+  box-shadow: 0 1px 0 var(--yt-border);
+}
+
+.dark-mode .navbar-brand {
+  color: var(--yt-text) !important;
+  font-weight: 600;
+}
+
+/* YouTube Dark Mode - Tables */
+.dark-mode .table thead th{ 
+  background: var(--yt-surface-secondary); 
+  color: var(--yt-text);
+  border-color: var(--yt-border);
+}
+
+.dark-mode .table td, .dark-mode .table th { 
+  color: var(--yt-text);
+  border-color: var(--yt-border);
+  background: transparent;
+}
+
+.dark-mode .table tbody tr {
+  background: transparent !important;
+}
+
+.dark-mode .table tbody tr:hover {
+  background: var(--yt-surface-hover) !important;
+}
+
+.dark-mode tbody {
+  background: transparent !important;
+}
+
+.dark-mode .table-light,
+.dark-mode thead.table-light,
+.dark-mode thead.table-light th {
+  background: var(--yt-surface-secondary) !important;
+  color: var(--yt-text) !important;
+  border-color: var(--yt-border) !important;
+}
+
+/* YouTube Dark Mode - List Groups */
+.dark-mode .list-group-item { 
+  background: var(--yt-surface); 
+  border-color: var(--yt-border);
+  color: var(--yt-text);
+}
+
+.dark-mode .list-group-item:hover {
+  background: var(--yt-surface-hover);
+  border-color: var(--yt-accent);
+}
+
+/* YouTube Dark Mode - Card Headers */
+.dark-mode .card-header { 
+  background: var(--yt-surface-secondary);
+  border-color: var(--yt-border);
+  color: var(--yt-text);
+}
+
+/* YouTube Dark Mode - Typography */
+.dark-mode h1, .dark-mode h2, .dark-mode h3, .dark-mode h4, .dark-mode h5, .dark-mode h6 { 
+  color: var(--yt-text);
+}
+
+.dark-mode .text-muted, .dark-mode .small { 
+  color: var(--yt-text-secondary) !important;
+}
+
+.dark-mode .text-dark,
+.dark-mode .fw-semibold,
+.dark-mode .text-body {
+  color: var(--yt-text) !important;
+}
+
+/* YouTube Dark Mode - Links */
+.dark-mode a, .dark-mode a.text-decoration-none { 
+  color: var(--yt-accent);
+}
+
+.dark-mode a:hover {
+  color: var(--yt-accent-hover) !important;
+  text-decoration: none;
+}
+
+/* YouTube Dark Mode - Buttons */
+.dark-mode .btn-outline-info,
+.dark-mode .btn-outline-warning,
+.dark-mode .btn-outline-secondary,
+.dark-mode .btn-outline-primary {
+  background: var(--yt-surface-secondary);
+  border-color: var(--yt-border);
+  color: var(--yt-text);
+}
+
+.dark-mode .btn-outline-info:hover,
+.dark-mode .btn-outline-warning:hover,
+.dark-mode .btn-outline-secondary:hover,
+.dark-mode .btn-outline-primary:hover {
+  background: var(--yt-surface-hover);
+  border-color: var(--yt-accent);
+  color: var(--yt-accent);
+}
+
+.dark-mode .btn-outline-dark {
+  border-color: var(--yt-border);
+  color: var(--yt-text);
+  background: var(--yt-surface-secondary);
+}
+
+.dark-mode .btn-outline-dark:hover {
+  background: var(--yt-surface-hover);
+  border-color: var(--yt-accent);
+}
+
+.dark-mode .btn-success {
+  background: var(--yt-success);
+  border-color: var(--yt-success);
+}
+
+.dark-mode .btn-success:hover {
+  background: #0d8a4d;
+  border-color: #0d8a4d;
+}
+
+.dark-mode .btn-danger {
+  background: var(--yt-red);
+  border-color: var(--yt-red);
+}
+
+.dark-mode .btn-danger:hover {
+  background: var(--yt-red-hover);
+  border-color: var(--yt-red-hover);
+}
+
+.dark-mode .btn-light {
+  background: var(--yt-surface-hover);
+  border-color: var(--yt-border);
+  color: var(--yt-text);
+}
+
+.dark-mode .btn-light:hover {
+  background: var(--yt-surface-active);
+}
+
+/* YouTube Dark Mode - Form Controls */
+.dark-mode .form-control,
+.dark-mode .form-select {
+  background: var(--yt-surface-secondary) !important;
+  color: var(--yt-text) !important;
+  border-color: var(--yt-border) !important;
+}
+
+.dark-mode .form-control:focus,
+.dark-mode .form-select:focus {
+  background: var(--yt-surface-hover) !important;
+  border-color: var(--yt-accent) !important;
+  color: var(--yt-text) !important;
+  box-shadow: 0 0 0 2px rgba(62, 166, 255, 0.1) !important;
+}
+
+.dark-mode .form-control::placeholder {
+  color: var(--yt-text-secondary);
+}
+
+/* YouTube Dark Mode - Modals */
+.dark-mode .modal-dialog { 
+  color: var(--yt-text);
+}
+
+.dark-mode .modal-content {
+  background: var(--yt-surface);
+  border-color: var(--yt-border);
+}
+
+.dark-mode .modal-footer, .dark-mode .modal-header { 
+  background: var(--yt-surface);
+  border-color: var(--yt-border);
+}
+
+/* YouTube Dark Mode - Alerts */
+.dark-mode .alert {
+  background: var(--yt-surface-secondary);
+  border-color: var(--yt-border);
+  color: var(--yt-text);
+}
+
+.dark-mode .alert-success {
+  background: rgba(15, 157, 88, 0.15);
+  border-color: var(--yt-success);
+  color: var(--yt-success);
+}
+
+.dark-mode .alert-danger {
+  background: rgba(255, 0, 0, 0.15);
+  border-color: var(--yt-red);
+  color: var(--yt-red);
+}
+
+/* YouTube Dark Mode - Badges */
+.dark-mode .badge {
+  background: var(--yt-surface-active);
+  color: var(--yt-text);
+}
+
+.dark-mode .badge.bg-success {
+  background: var(--yt-success) !important;
+  color: white;
+}
+
+/* Navbar brand uses brand green */
+.navbar-brand{ font-weight:700 }
+.btn-success{ background:var(--brand-green); border-color:var(--brand-green) }
+.badge.bg-success{ background:var(--brand-green) }
+
+/* Make the dark toggle visible on both modes */
+#darkToggle.btn-outline-dark { border-color: rgba(0,0,0,0.15); }
+#darkToggle.btn-outline-light { border-color: rgba(255,255,255,0.15); }
+
+/* Hamburger Menu Styles */
+.navbar-toggler {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border-radius: 0.375rem;
+  transition: all 0.3s ease;
+}
+
+.navbar-toggler:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(30, 143, 74, 0.25);
+  outline: none;
+}
+
+.dark-mode .navbar-toggler {
+  border-color: var(--yt-border);
+}
+
+.dark-mode .navbar-toggler:hover {
+  background: var(--yt-surface-hover);
+  border-color: var(--yt-accent);
+}
+
+.navbar-toggler-icon {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: middle;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.55)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
+}
+
+.dark-mode .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(241, 241, 241, 0.75)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-collapse {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  opacity: 0;
+}
+
+.navbar-collapse.show {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 1rem;
+}
+
+@media (min-width: 992px) {
+  .navbar-toggler {
+    display: none;
+  }
+  
+  .navbar-collapse {
+    max-height: none !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    margin-top: 0 !important;
+  }
+  
+  .navbar-collapse > div {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse > div {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .navbar-collapse .btn {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* Add spacing between list items */
+.list-group-item + .list-group-item { margin-top: 0.5rem; }
+
+/* Small gap between stacked cards */
+.card + .card { margin-top: 1rem; }
+
+/* Responsive tweaks for small/mobile screens */
+@media (max-width: 480px) {
+  .container { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .card { margin-bottom: 0.75rem; }
+  .card .card-header { font-size: 1rem; padding: .5rem .75rem; }
+  .form-control { font-size: .95rem; }
+  .btn { font-size: .95rem; padding: .35rem .6rem; }
+  .p-3.d-flex { flex-wrap: wrap; gap: .5rem; }
+  .p-3.d-flex .form-control { min-width: 140px; }
+  .list-group-item { padding: .5rem; }
+  .table-sm td, .table-sm th { font-size: .85rem; padding: .25rem .4rem; }
+  .modal-dialog { max-width: 95%; margin: 0.5rem; }
+  .modal-content { border-radius: .5rem; }
+  .me-auto { margin-bottom: .25rem; }
+  .card-body .text-end { text-align: right; }
+  .btn-sm { padding: .4rem .5rem; }
+}
+
+/* Minor helpers */
+.text-strong { font-weight:600; }
+
+/* Account Balance Page Styles */
+.account-balance {
+  padding: 2rem 0;
+}
+
+.balance-label {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.balance-amount {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+}
+
+.balance-currency {
+  font-size: 1.2rem;
+  color: #888;
+  margin-top: 0.5rem;
+}
+
+.stat-card {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.dark-mode .stat-card {
+  background: var(--yt-surface-secondary);
+  border: 1px solid var(--yt-border);
+}
+
+.dark-mode .stat-card:hover {
+  background: var(--yt-surface-hover);
+  border-color: var(--yt-accent);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 0.5rem;
+}
+
+.dark-mode .stat-label {
+  color: var(--yt-text-secondary);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+.dark-mode .shadow-lg {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7) !important;
+}
+
+@media (max-width: 768px) {
+  .balance-amount {
+    font-size: 2.5rem;
+  }
+  
+  .stat-value {
+    font-size: 1.2rem;
+  }
+}
+
+/* Confirm Modal Styles - YouTube Style */
+.confirm-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+}
+
+.confirm-modal.show {
+  display: block;
+}
+
+.confirm-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.confirm-dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  min-width: 320px;
+  max-width: 90%;
+  z-index: 10000;
+  animation: modalSlideIn 0.2s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.confirm-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.confirm-body {
+  padding: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.confirm-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.dark-mode .confirm-dialog {
+  background: var(--yt-surface);
+  border: 1px solid var(--yt-border);
+}
+
+.dark-mode .confirm-header,
+.dark-mode .confirm-body {
+  color: var(--yt-text);
+}
+
+.dark-mode .confirm-header {
+  border-bottom-color: var(--yt-border);
+}
+
+.dark-mode .confirm-footer {
+  border-top-color: var(--yt-border);
+}
+
+/* Smooth Transitions for Better UX */
+.card {
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dark-mode .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Button transitions */
+.btn {
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* List item hover effects */
+.list-group-item {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.list-group-item:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Table row hover */
+.table tbody tr {
+  transition: all 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Form input transitions */
+.form-control, .form-select {
+  transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 2px rgba(30, 143, 74, 0.15);
+}
+
+.dark-mode .form-control:focus, .dark-mode .form-select:focus {
+  box-shadow: 0 0 0 2px rgba(62, 166, 255, 0.15);
+}
+
+/* Link hover effects */
+a {
+  transition: all 0.15s ease;
+}
+
+a:hover {
+  color: var(--brand-green) !important;
+}
+
+/* Navbar transitions */
+.navbar {
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Alert animations */
+.alert {
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page content fade in */
+.page-content {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Badge transitions */
+.badge {
+  transition: all 0.2s ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* Floating Notification Styles - YouTube Style */
+.floating-notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: var(--yt-surface);
+  color: var(--yt-text);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 1px solid var(--yt-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  z-index: 10001;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.floating-notification.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.floating-notification.success {
+  background: var(--yt-success);
+  color: white;
+  border-color: var(--yt-success);
+}
+
+.floating-notification.danger {
+  background: var(--yt-red);
+  color: white;
+  border-color: var(--yt-red);
+}
+
+.floating-notification.warning {
+  background: #ff9800;
+  color: white;
+  border-color: #ff9800;
+}
+
+/* Floating Confirm Dialog */
+.floating-confirm {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  z-index: 10002;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.floating-confirm.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+.floating-confirm-content {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  min-width: 320px;
+  max-width: 420px;
+}
+
+.dark-mode .floating-confirm-content {
+  background: var(--yt-surface);
+  border: 1px solid var(--yt-border);
+}
+
+.floating-confirm-message {
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.dark-mode .floating-confirm-message {
+  color: var(--yt-text);
+}
+
+.floating-confirm-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.floating-confirm-buttons .btn {
+  min-width: 100px;
+  font-weight: 500;
+}
+
+/* Item Icon Styles (1:1 Square) - YouTube Style */
+.item-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.item-icon:hover {
+  transform: scale(1.05);
+}
+
+.dark-mode .item-icon {
+  border-color: var(--yt-border);
+}
+
+/* Small Item Icon for Daily Summary */
+.item-icon-small {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.item-icon-small:hover {
+  transform: scale(1.1);
+}
+
+.dark-mode .item-icon-small {
+  border-color: var(--yt-border);
+}
+
+.item-icon-placeholder {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  font-size: 20px;
+  transition: all 0.2s ease;
+}
+
+.dark-mode .item-icon-placeholder {
+  background: var(--yt-surface-secondary);
+  border-color: var(--yt-border);
+}
+
+.item-icon-placeholder:hover {
+  transform: scale(1.05);
+}
+
+/* Image Preview in Forms */
+#categoryImagePreview img,
+#productImagePreview img {
+  border-radius: 8px;
+  border: 2px solid var(--yt-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+.dark-mode #categoryImagePreview img,
+.dark-mode #productImagePreview img {
+  border-color: var(--yt-accent);
+  box-shadow: 0 2px 8px rgba(62, 166, 255, 0.3);
+}
+
+/* Account Edit Modal Styles - YouTube Floating Window Style */
+.account-edit-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+}
+
+.account-edit-modal.show {
+  display: block;
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+.account-edit-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.account-edit-dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  min-width: 650px;
+  max-width: 90%;
+  max-height: 90vh;
+  z-index: 10000;
+  animation: floatIn 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -55%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.account-edit-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 600;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  color: #606060;
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+}
+
+.btn-close-modal:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.account-edit-body {
+  padding: 2rem;
+  overflow-y: auto;
+  flex: 1;
+  background: white;
+}
+
+.account-edit-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.account-edit-body::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+.account-edit-body::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border-radius: 4px;
+}
+
+.account-edit-body::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+.dark-mode .account-edit-dialog {
+  background: var(--yt-surface);
+  border: 1px solid var(--yt-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+}
+
+.dark-mode .account-edit-header {
+  background: var(--yt-surface);
+  border-bottom-color: var(--yt-border);
+  color: var(--yt-text);
+}
+
+.dark-mode .btn-close-modal {
+  color: var(--yt-text);
+}
+
+.dark-mode .btn-close-modal:hover {
+  background: var(--yt-surface-hover);
+}
+
+.dark-mode .account-edit-body {
+  color: var(--yt-text);
+  background: var(--yt-surface);
+}
+
+.dark-mode .account-edit-body .card {
+  background: var(--yt-surface-secondary);
+  border-color: var(--yt-border);
+}
+
+.dark-mode .account-edit-body .card-body {
+  color: var(--yt-text);
+}
+
+.dark-mode .account-edit-body::-webkit-scrollbar-track {
+  background: var(--yt-surface-secondary);
+}
+
+.dark-mode .account-edit-body::-webkit-scrollbar-thumb {
+  background: var(--yt-surface-active);
+}
+
+.dark-mode .account-edit-body::-webkit-scrollbar-thumb:hover {
+  background: var(--yt-border);
+}
+
+#addTransactionFormContainer {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+    transform: translateY(0);
+  }
+}
+
+#profitFieldContainer {
+  animation: slideDown 0.25s ease-out;
+}
+
+@media (max-width: 768px) {
+  .account-edit-dialog {
+    min-width: 95%;
+    max-height: 95vh;
+    border-radius: 12px;
+  }
+  
+  .account-edit-header {
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+  }
+  
+  .account-edit-body {
+    padding: 1rem;
+  }
+}
+
+/* YouTube-style scrollbar for the whole page */
+.dark-mode::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dark-mode::-webkit-scrollbar-track {
+  background: var(--yt-bg);
+}
+
+.dark-mode::-webkit-scrollbar-thumb {
+  background: var(--yt-surface-active);
+  border-radius: 4px;
+}
+
+.dark-mode::-webkit-scrollbar-thumb:hover {
+  background: var(--yt-border);
+}
+
+/* Input number spinner hide (YouTube style) */
+.dark-mode input[type="number"]::-webkit-inner-spin-button,
+.dark-mode input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.5;
+}
+
+/* Dropdown menus */
+.dark-mode .dropdown-menu {
+  background: var(--yt-surface);
+  border-color: var(--yt-border);
+}
+
+.dark-mode .dropdown-item {
+  color: var(--yt-text);
+}
+
+.dark-mode .dropdown-item:hover {
+  background: var(--yt-surface-hover);
+  color: var(--yt-accent);
+}
+
+/* Pagination */
+.dark-mode .pagination .page-link {
+  background: var(--yt-surface-secondary);
+  border-color: var(--yt-border);
+  color: var(--yt-text);
+}
+
+.dark-mode .pagination .page-link:hover {
+  background: var(--yt-surface-hover);
+  color: var(--yt-accent);
+}
+
+.dark-mode .pagination .page-item.active .page-link {
+  background: var(--yt-accent);
+  border-color: var(--yt-accent);
+  color: white;
+}
+
+/* Transaction History Table Optimization */
+#waterTransactionList tr td,
+#shrimpTransactionList tr td {
+  font-size: 0.85rem;
+  padding: 0.5rem 0.3rem;
+  white-space: nowrap;
+}
+
+/* Header rows - smaller font */
+#waterTransactionList thead th,
+#shrimpTransactionList thead th {
+  font-size: 0.75rem;
+  padding: 0.5rem 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* Column widths for transaction tables */
+#waterTransactionList tr td:nth-child(1),
+#shrimpTransactionList tr td:nth-child(1) {
+  width: 18%;
+  font-size: 0.75rem;
+}
+
+#waterTransactionList tr td:nth-child(2),
+#shrimpTransactionList tr td:nth-child(2) {
+  width: 32%;
+  white-space: normal;
+  word-break: break-word;
+  font-size: 0.85rem;
+}
+
+#waterTransactionList tr td:nth-child(3),
+#shrimpTransactionList tr td:nth-child(3),
+#waterTransactionList tr td:nth-child(4),
+#shrimpTransactionList tr td:nth-child(4),
+#waterTransactionList tr td:nth-child(5),
+#shrimpTransactionList tr td:nth-child(5) {
+  width: 16.67%;
+  font-size: 0.8rem;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  #waterTransactionList tr td,
+  #shrimpTransactionList tr td {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.2rem;
+  }
+  
+  #waterTransactionList tr td:nth-child(1),
+  #shrimpTransactionList tr td:nth-child(1) {
+    font-size: 0.7rem;
+  }
+  
+  #waterTransactionList tr td:nth-child(2),
+  #shrimpTransactionList tr td:nth-child(2) {
+    font-size: 0.75rem;
+  }
+  
+  #waterTransactionList tr td:nth-child(3),
+  #shrimpTransactionList tr td:nth-child(3),
+  #waterTransactionList tr td:nth-child(4),
+  #shrimpTransactionList tr td:nth-child(4),
+  #waterTransactionList tr td:nth-child(5),
+  #shrimpTransactionList tr td:nth-child(5) {
+    font-size: 0.7rem;
+  }
+}
+
+/* Remove horizontal scroll */
+.table-responsive {
+  overflow-x: visible;
+}
+
+
+/* Hover effect for menu cards */
+.hover-card,
+.card.hover-card,
+.card.border-info.hover-card,
+.card.border-warning.hover-card,
+.card.border-primary.hover-card,
+.card.border-secondary.hover-card,
+.card.border-success.hover-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.hover-card:hover,
+.card.hover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dark-mode .hover-card,
+.dark-mode .card.hover-card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark-mode .hover-card:hover,
+.dark-mode .card.hover-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Staggered grid layout for home page cards */
+#homePage .row.g-3.mb-3:nth-of-type(1) .col-6:nth-child(1) .card {
+  margin-top: 20px;
+}
+
+#homePage .row.g-3.mb-3:nth-of-type(2) .col-6:nth-child(2) .card {
+  margin-top: 25px;
+}
+
+#homePage .row.g-3:last-child .col-12 .card {
+  margin-top: 15px;
+}
+
+/* Santa Hat */
+.santa-hat {
+  position: absolute;
+  top: -38px;
+  left: 25px;
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-bottom: 32px solid #dc3545;
+  transform: rotate(15deg);
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.santa-hat::before {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: -18px;
+  width: 36px;
+  height: 7px;
+  background: white;
+  border-radius: 4px;
+}
+
+.santa-hat::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Snowfall Animation Background */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 60% 70%, white, transparent),
+    radial-gradient(1px 1px at 50% 50%, white, transparent),
+    radial-gradient(1px 1px at 80% 10%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, white, transparent),
+    radial-gradient(1px 1px at 33% 80%, white, transparent),
+    radial-gradient(2px 2px at 70% 40%, white, transparent);
+  background-size: 200px 200px, 300px 300px, 250px 250px, 180px 180px, 220px 220px, 280px 280px, 240px 240px;
+  background-position: 0 0, 40px 60px, 130px 270px, 70px 100px, 150px 50px, 200px 180px, 90px 220px;
+  animation: snowfall 25s linear infinite;
+  opacity: 0.6;
+}
+
+body::after {
+  background-image: 
+    radial-gradient(1px 1px at 10% 20%, white, transparent),
+    radial-gradient(1px 1px at 40% 50%, white, transparent),
+    radial-gradient(2px 2px at 75% 65%, white, transparent),
+    radial-gradient(1px 1px at 25% 85%, white, transparent),
+    radial-gradient(2px 2px at 55% 15%, white, transparent),
+    radial-gradient(1px 1px at 85% 45%, white, transparent);
+  background-size: 180px 180px, 260px 260px, 200px 200px, 230px 230px, 210px 210px, 190px 190px;
+  background-position: 0 0, 60px 40px, 100px 160px, 180px 90px, 140px 200px, 220px 120px;
+  animation: snowfall 35s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  100% {
+    transform: translateY(100%) translateX(15%);
+  }
+}
+
+.dark-mode::before,
+.dark-mode::after {
+  opacity: 0.8;
+}
+
+.dark-mode {
+  background: var(--yt-bg) !important;
+}
+
+/* Clouds Animation */
+.clouds {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 100px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+  animation: cloudFloat linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 100px;
+}
+
+.cloud-1 {
+  width: 100px;
+  height: 40px;
+  top: 10%;
+  left: -120px;
+  animation-duration: 80s;
+}
+
+.cloud-1::before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 10px;
+}
+
+.cloud-1::after {
+  width: 60px;
+  height: 40px;
+  top: -15px;
+  right: 10px;
+}
+
+.cloud-2 {
+  width: 120px;
+  height: 45px;
+  top: 25%;
+  left: -150px;
+  animation-duration: 100s;
+  animation-delay: 5s;
+}
+
+.cloud-2::before {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  left: 15px;
+}
+
+.cloud-2::after {
+  width: 70px;
+  height: 45px;
+  top: -20px;
+  right: 15px;
+}
+
+.cloud-3 {
+  width: 80px;
+  height: 35px;
+  top: 50%;
+  left: -100px;
+  animation-duration: 90s;
+  animation-delay: 10s;
+}
+
+.cloud-3::before {
+  width: 40px;
+  height: 45px;
+  top: -20px;
+  left: 8px;
+}
+
+.cloud-3::after {
+  width: 50px;
+  height: 35px;
+  top: -15px;
+  right: 8px;
+}
+
+.cloud-4 {
+  width: 110px;
+  height: 40px;
+  top: 70%;
+  left: -130px;
+  animation-duration: 95s;
+  animation-delay: 15s;
+}
+
+.cloud-4::before {
+  width: 55px;
+  height: 55px;
+  top: -28px;
+  left: 12px;
+}
+
+.cloud-4::after {
+  width: 65px;
+  height: 40px;
+  top: -18px;
+  right: 12px;
+}
+
+.cloud-5 {
+  width: 90px;
+  height: 38px;
+  top: 15%;
+  left: -110px;
+  animation-duration: 85s;
+  animation-delay: 20s;
+}
+
+.cloud-5::before {
+  width: 45px;
+  height: 48px;
+  top: -23px;
+  left: 10px;
+}
+
+.cloud-5::after {
+  width: 55px;
+  height: 38px;
+  top: -16px;
+  right: 10px;
+}
+
+@keyframes cloudFloat {
+  0% {
+    left: -200px;
+  }
+  100% {
+    left: 110%;
+  }
+}
+
+/* Hide clouds in dark mode */
+.dark-mode .clouds {
+  display: none;
+}

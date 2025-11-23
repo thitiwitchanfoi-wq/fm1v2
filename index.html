@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ระบบการขาย FM MONEY MANAGEMENT</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="assets/css/custom.css" rel="stylesheet">
+</head>
+<body>
+<div class="clouds">
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+  <div class="cloud cloud-4"></div>
+  <div class="cloud cloud-5"></div>
+</div>
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container-fluid">
+    <a class="navbar-brand text-success" href="#" onclick="showPage('home')">FM MONEY MANAGEMENT</a>
+    <button class="navbar-toggler" type="button" onclick="toggleNavbar()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse" id="navbarMenu">
+      <div class="d-flex gap-2 align-items-center flex-wrap">
+        <button onclick="showPage('sale')" class="btn btn-outline-success btn-sm">📝 บันทึกการขาย</button>
+        <button onclick="showPage('waterAccount')" class="btn btn-outline-info btn-sm">💧 บัญชีน้ำ</button>
+        <button onclick="showPage('shrimpAccount')" class="btn btn-outline-warning btn-sm">🦐 บัญชีกุ้ง</button>
+        <button onclick="showPage('rentGoal')" class="btn btn-outline-primary btn-sm">🏠 ค่าที่</button>
+        <button onclick="showPage('calculator')" class="btn btn-outline-secondary btn-sm">🧮 คำนวณ</button>
+        <button onclick="resetAllData()" class="btn btn-outline-danger btn-sm">🔄 Reset All</button>
+        <button id="darkToggle" class="btn btn-outline-dark btn-sm">Dark</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-4">
+  <div id="categoriesPage" class="page-content" style="display:none;">
+    <div class="row">
+      <div class="col-12">
+        <div class="card mb-3">
+          <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <span>จัดการหมวดหมู่</span>
+              <button onclick="showPage('home')" class="btn btn-sm btn-light">กลับ</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="categoryAlert" class="alert d-none"></div>
+            
+            <form id="addCategoryForm" class="mb-4">
+              <input type="hidden" id="editCategoryId" value="">
+              <div class="row">
+                <div class="col-md-6">
+                  <label class="form-label" id="categoryFormLabel">ชื่อหมวดหมู่ใหม่</label>
+                  <input type="text" id="categoryName" class="form-control" placeholder="ชื่อหมวดหมู่" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">รูปภาพ (ไม่บังคับ)</label>
+                  <input type="file" id="categoryImage" class="form-control" accept="image/*">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                  <button type="submit" class="btn btn-success w-100" id="categorySubmitBtn">เพิ่ม</button>
+                </div>
+              </div>
+              <div id="categoryImagePreview" class="mt-2" style="display:none;">
+                <img src="" alt="Preview" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: cover;">
+                <button type="button" class="btn btn-sm btn-outline-danger ms-2" onclick="removeCategoryImage()">ลบรูป</button>
+              </div>
+              <div class="mt-2" id="categoryCancelBtn" style="display:none;">
+                <button type="button" class="btn btn-secondary" onclick="cancelEditCategory()">ยกเลิกการแก้ไข</button>
+              </div>
+            </form>
+
+            <h6>หมวดหมู่ทั้งหมด</h6>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead class="table-light">
+                  <tr>
+                    <th>#</th>
+                    <th>รูป</th>
+                    <th>ชื่อหมวดหมู่</th>
+                    <th class="text-end">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="categoriesTableBody">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="productsPage" class="page-content" style="display:none;">
+    <div class="row">
+      <div class="col-12">
+        <div class="card mb-3">
+          <div class="card-header bg-info text-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <span>จัดการชื่อสินค้า</span>
+              <button onclick="showPage('home')" class="btn btn-sm btn-light">กลับ</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="productAlert" class="alert d-none"></div>
+            
+            <form id="addProductForm" class="mb-4">
+              <input type="hidden" id="editProductId" value="">
+              <div class="row">
+                <div class="col-md-6">
+                  <label class="form-label" id="productFormLabel">ชื่อสินค้าใหม่</label>
+                  <input type="text" id="productName" class="form-control" placeholder="ชื่อสินค้า" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">รูปภาพ (ไม่บังคับ)</label>
+                  <input type="file" id="productImage" class="form-control" accept="image/*">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                  <button type="submit" class="btn btn-success w-100" id="productSubmitBtn">เพิ่ม</button>
+                </div>
+              </div>
+              <div id="productImagePreview" class="mt-2" style="display:none;">
+                <img src="" alt="Preview" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: cover;">
+                <button type="button" class="btn btn-sm btn-outline-danger ms-2" onclick="removeProductImage()">ลบรูป</button>
+              </div>
+              <div class="mt-2" id="productCancelBtn" style="display:none;">
+                <button type="button" class="btn btn-secondary" onclick="cancelEditProduct()">ยกเลิกการแก้ไข</button>
+              </div>
+            </form>
+
+            <h6>สินค้าทั้งหมด</h6>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead class="table-light">
+                  <tr>
+                    <th>#</th>
+                    <th>รูป</th>
+                    <th>ชื่อสินค้า</th>
+                    <th class="text-end">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="calculatorPage" class="page-content" style="display:none;">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="card mb-3">
+          <div class="card-header bg-info text-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <span>💧 คำนวณเงินน้ำ</span>
+              <button onclick="showPage('home')" class="btn btn-sm btn-light">กลับ</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="calculatorForm">
+              <div class="mb-3">
+                <label class="form-label">จำนวนเงิน (บาท)</label>
+                <input type="number" id="calcAmount" class="form-control form-control-lg" placeholder="2000" required>
+              </div>
+              
+              <div class="d-grid gap-2 mb-3">
+                <button type="submit" class="btn btn-info btn-lg text-white">คำนวณ</button>
+                <button type="button" class="btn btn-outline-secondary" onclick="toggleCalcSettings()">⚙️ ตั้งค่า</button>
+              </div>
+              
+              <div id="calcSettings" class="card mb-3" style="display:none;">
+                <div class="card-body">
+                  <h6 class="card-title">ตั้งค่าการคำนวณน้ำ</h6>
+                  <div class="mb-2">
+                    <label class="form-label">จำนวนต่อแพค</label>
+                    <input type="number" id="calcPackSize" class="form-control" value="23">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">ตัวคูณกำไร</label>
+                    <input type="number" step="0.1" id="calcProfitMultiplier" class="form-control" value="3">
+                  </div>
+                  <button type="button" class="btn btn-sm btn-success" onclick="saveCalcSettings()">บันทึกค่า</button>
+                </div>
+              </div>
+            </form>
+            
+            <div id="calcResult" style="display:none;">
+              <div class="alert alert-success">
+                <h5 class="alert-heading">📊 ผลการคำนวณน้ำ</h5>
+                <hr>
+                <div class="row text-center mb-3">
+                  <div class="col-4">
+                    <h6 class="text-muted">ทุน</h6>
+                    <h4 id="resultCost" class="text-danger">0</h4>
+                    <small>บาท</small>
+                  </div>
+                  <div class="col-4">
+                    <h6 class="text-muted">กำไร</h6>
+                    <h4 id="resultProfit" class="text-success">0</h4>
+                    <small>บาท</small>
+                  </div>
+                  <div class="col-4">
+                    <h6 class="text-muted">ราคาขาย</h6>
+                    <h4 id="resultPrice" class="text-primary">0</h4>
+                    <small>บาท</small>
+                  </div>
+                </div>
+                <div class="d-grid gap-2">
+                  <button onclick="sendToSaleForm()" class="btn btn-success">📝 ส่งไปยังหน้าบันทึก</button>
+                  <button onclick="sendToWaterAccount()" class="btn btn-info text-white">💧 ส่งไปบัญชีน้ำ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card mb-3">
+          <div class="card-header bg-warning text-dark">
+            <span>🦐 คำนวณเงินกุ้ง</span>
+          </div>
+          <div class="card-body">
+            <form id="shrimpCalculatorForm">
+              <div class="mb-3">
+                <label class="form-label">จำนวน (กิโลกรัม)</label>
+                <input type="number" step="0.1" id="shrimpKg" class="form-control form-control-lg" placeholder="5.0" required>
+              </div>
+              
+              <div class="d-grid gap-2 mb-3">
+                <button type="submit" class="btn btn-warning btn-lg">คำนวณ</button>
+                <button type="button" class="btn btn-outline-secondary" onclick="toggleShrimpSettings()">⚙️ ตั้งค่า</button>
+              </div>
+              
+              <div id="shrimpSettings" class="card mb-3" style="display:none;">
+                <div class="card-body">
+                  <h6 class="card-title">ตั้งค่าการคำนวณกุ้ง</h6>
+                  <div class="mb-2">
+                    <label class="form-label">ทุนต่อ kg (บาท)</label>
+                    <input type="number" id="shrimpCostPerKg" class="form-control" value="250">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">ราคาขายต่อ kg (บาท)</label>
+                    <input type="number" id="shrimpPricePerKg" class="form-control" value="380">
+                  </div>
+                  <button type="button" class="btn btn-sm btn-success" onclick="saveShrimpSettings()">บันทึกค่า</button>
+                </div>
+              </div>
+            </form>
+            
+            <div id="shrimpResult" style="display:none;">
+              <div class="alert alert-warning">
+                <h5 class="alert-heading">📊 ผลการคำนวณกุ้ง</h5>
+                <hr>
+                <div class="row text-center mb-3">
+                  <div class="col-4">
+                    <h6 class="text-muted">ทุน</h6>
+                    <h4 id="shrimpResultCost" class="text-danger">0</h4>
+                    <small>บาท</small>
+                  </div>
+                  <div class="col-4">
+                    <h6 class="text-muted">กำไร</h6>
+                    <h4 id="shrimpResultProfit" class="text-success">0</h4>
+                    <small>บาท</small>
+                  </div>
+                  <div class="col-4">
+                    <h6 class="text-muted">ราคาขาย</h6>
+                    <h4 id="shrimpResultPrice" class="text-primary">0</h4>
+                    <small>บาท</small>
+                  </div>
+                </div>
+                <div class="d-grid gap-2">
+                  <button onclick="sendShrimpToSaleForm()" class="btn btn-success">📝 ส่งไปยังหน้าบันทึก</button>
+                  <button onclick="sendToShrimpAccount()" class="btn btn-warning">🦐 ส่งไปบัญชีกุ้ง</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center">
+          <img src="/favicon.ico" alt="Logo" style="width: 80px; height: 80px; opacity: 0.6;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="homePage" class="page-content">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="text-center mb-4">
+          <h1 class="text-success mb-3" style="font-size: 2.5rem; line-height: 1.2;">FM MONEY<br>MANAGEME<span style="position: relative; display: inline-block;">
+            <span class="santa-hat"></span>NT</span></h1>
+        </div>
+        
+        <div class="card mb-4">
+          <div class="card-header bg-success text-white">
+            <h5 class="mb-0">📊 กราฟการเงิน</h5>
+          </div>
+          <div class="card-body">
+            <div style="position: relative; height: 300px;">
+              <canvas id="financeChart"></canvas>
+            </div>
+            <div id="chartInfo" class="text-center text-muted mt-2">
+              <small>กดที่กล่องด้านล่างเพื่อดูกราฟการเงิน</small>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row g-2 mb-4">
+          <div class="col-4">
+            <div class="card border-info hover-card" onclick="showFinanceChart('water')" style="background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); cursor: pointer;">
+              <div class="card-body text-center p-2">
+                <div style="font-size: 1.5rem;">💧</div>
+                <h6 class="text-white mb-1" style="font-size: 0.8rem;">บัญชีน้ำ</h6>
+                <h5 class="text-white mb-0" id="homeWaterBalance">0</h5>
+                <small class="text-white-50" style="font-size: 0.7rem;">บาท</small>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-4">
+            <div class="card border-warning hover-card" onclick="showFinanceChart('shrimp')" style="background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%); cursor: pointer;">
+              <div class="card-body text-center p-2">
+                <div style="font-size: 1.5rem;">🦐</div>
+                <h6 class="text-dark mb-1" style="font-size: 0.8rem;">บัญชีกุ้ง</h6>
+                <h5 class="text-dark mb-0" id="homeShrimpBalance">0</h5>
+                <small class="text-dark-50" style="font-size: 0.7rem;">บาท</small>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-4">
+            <div class="card border-primary hover-card" onclick="showFinanceChart('rent')" style="background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%); cursor: pointer;">
+              <div class="card-body text-center p-2">
+                <div style="font-size: 1.5rem;">🏠</div>
+                <h6 class="text-white mb-1" style="font-size: 0.8rem;">ค่าที่</h6>
+                <h5 class="text-white mb-0" id="homeRentSaved">0</h5>
+                <small class="text-white-50" style="font-size: 0.7rem;">บาท</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <div class="card h-100 border-info hover-card" onclick="showPage('waterAccount')" style="cursor: pointer;">
+              <div class="card-body text-center p-3">
+                <div class="mb-2" style="font-size: 2.5rem;">💧</div>
+                <h5 class="card-title text-info mb-1">บัญชีน้ำ</h5>
+                <p class="card-text text-muted small mb-0">จัดการบัญชีน้ำ ทุนและกำไร</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-6">
+            <div class="card h-100 border-warning hover-card" onclick="showPage('shrimpAccount')" style="cursor: pointer;">
+              <div class="card-body text-center p-3">
+                <div class="mb-2" style="font-size: 2.5rem;">🦐</div>
+                <h5 class="card-title text-warning mb-1">บัญชีกุ้ง</h5>
+                <p class="card-text text-muted small mb-0">จัดการบัญชีกุ้ง พร้อมระบบสต็อค</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <div class="card h-100 border-primary hover-card" onclick="showPage('rentGoal')" style="cursor: pointer;">
+              <div class="card-body text-center p-3">
+                <div class="mb-2" style="font-size: 2.5rem;">🏠</div>
+                <h5 class="card-title text-primary mb-1">ค่าที่</h5>
+                <p class="card-text text-muted small mb-0">ตั้งเป้าหมายและเก็บเงินค่าที่</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-6">
+            <div class="card h-100 border-secondary hover-card" onclick="showPage('calculator')" style="cursor: pointer;">
+              <div class="card-body text-center p-3">
+                <div class="mb-2" style="font-size: 2.5rem;">🧮</div>
+                <h5 class="card-title text-secondary mb-1">คำนวณ</h5>
+                <p class="card-text text-muted small mb-0">คำนวณราคา ทุน และกำไร</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="card h-100 border-success hover-card" onclick="showPage('sale')" style="cursor: pointer;">
+              <div class="card-body text-center p-3">
+                <div class="mb-2" style="font-size: 2.5rem;">📝</div>
+                <h5 class="card-title text-success mb-1">บันทึกการขาย</h5>
+                <p class="card-text text-muted small mb-0">บันทึกรายรับ-รายจ่าย และดูสรุปยอด</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="salePage" class="page-content" style="display:none;">
+    <div class="row">
+      <div class="col-lg-6">
+        <div id="detailCard" class="card mb-3" style="display:none;">
+          <div class="card-header" id="detailTitle"></div>
+          <div class="card-body">
+            <div id="detailSummary" class="mb-2"></div>
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead>
+                  <tr><th>#</th><th>วันที่</th><th>รายการ</th><th class="text-end">ยอด</th><th class="text-end">กำไร</th></tr>
+                </thead>
+                <tbody id="detailTableBody">
+                </tbody>
+              </table>
+            </div>
+            <button onclick="closeDetail()" class="btn btn-sm btn-secondary mt-2">กลับ</button>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header bg-success text-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <span id="formTitle">เพิ่มบันทึกการขาย</span>
+              <button onclick="showPage('home')" class="btn btn-sm btn-light">← กลับ</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="formAlert" class="alert d-none"></div>
+            <form id="saleForm">
+              <input type="hidden" id="editSaleId" value="">
+              <div class="mb-2">
+                <label class="form-label">วันที่</label>
+                <input type="date" id="saleDate" class="form-control" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">หมวดหมู่</label>
+                <select id="categoryId" class="form-select">
+                  <option value="">-- เลือกหมวดหมู่ --</option>
+                </select>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">สินค้า / รายการ</label>
+                <select id="saleItem" class="form-select" required>
+                  <option value="">-- เลือกสินค้า --</option>
+                </select>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">จำนวนเงิน (บาท)</label>
+                <input type="number" step="0.01" id="saleAmount" class="form-control" placeholder="0.00" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">ยอดกำไร (บาท)</label>
+                <input type="number" step="0.01" id="saleProfit" class="form-control" placeholder="0.00" required>
+              </div>
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success" id="submitBtn">
+                  <span id="submitBtnIcon">📝</span> <span id="submitBtnText">บันทึก</span>
+                </button>
+                <div class="btn-group" role="group">
+                  <button type="button" class="btn btn-outline-info" onclick="saveAndSendToAccount('water')">
+                    💧 ส่งไปบัญชีน้ำ
+                  </button>
+                  <button type="button" class="btn btn-outline-warning" onclick="saveAndSendToAccount('shrimp')">
+                    🦐 ส่งไปบัญชีกุ้ง
+                  </button>
+                </div>
+                <button type="button" class="btn btn-secondary" id="cancelBtn" style="display:none;" onclick="cancelEdit()">ยกเลิก</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card latest-sales-card">
+          <div class="card-header">รายการขายล่าสุด</div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-sm mb-0 latest-sales">
+                <thead class="table-light">
+                  <tr><th>#</th><th>วันที่</th><th>รายการ</th><th class="text-end">ยอด</th><th class="text-end">กำไร</th><th class="text-center">จัดการ</th></tr>
+                </thead>
+                <tbody id="latestSalesBody">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div id="grandTotalCard" class="card mb-3 border-primary" style="display:none;">
+          <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <span>ผลสรุปรวมทั้งหมด</span>
+              <button onclick="closeGrandTotal()" class="btn btn-sm btn-light">ปิด</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="text-center mb-3">
+              <h2 class="display-4 text-primary mb-0" id="gtSales">0.00</h2>
+              <p class="text-muted">ยอดรวมทั้งหมด (บาท)</p>
+            </div>
+            <div class="row text-center">
+              <div class="col-6 mb-3">
+                <div class="border rounded p-3">
+                  <h4 class="text-success mb-0" id="gtCost">0.00</h4>
+                  <small class="text-muted">เฉพาะกำไร (บาท)</small>
+                </div>
+              </div>
+              <div class="col-6 mb-3">
+                <div class="border rounded p-3">
+                  <h4 class="text-danger mb-0" id="gtProfit">0.00</h4>
+                  <small class="text-muted">ทุนรวม (บาท)</small>
+                </div>
+              </div>
+            </div>
+            <div class="text-center mb-3">
+              <p class="mb-0"><small class="text-muted">จำนวนรายการทั้งหมด: <span id="gtRecords">0</span> รายการ</small></p>
+            </div>
+            <hr>
+            <h6 class="text-muted mb-3">รายละเอียดตามวัน</h6>
+            <div class="table-responsive">
+              <table class="table table-sm table-hover">
+                <thead class="table-light">
+                  <tr>
+                    <th>วันที่</th>
+                    <th class="text-end">ยอดรวม</th>
+                    <th class="text-end">กำไร</th>
+                    <th class="text-end">ทุน</th>
+                  </tr>
+                </thead>
+                <tbody id="allDailySummaryBody">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <span>สรุปยอดต่อวัน (ล่าสุด)</span>
+              <div class="d-flex gap-2">
+                <button onclick="showPage('products')" class="btn btn-sm btn-outline-info">จัดการชื่อสินค้า</button>
+                <button onclick="showPage('categories')" class="btn btn-sm btn-outline-primary">จัดการหมวดหมู่</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="p-3">
+              <div class="mb-2">
+                <label class="form-label small">กรองตามหมวดหมู่</label>
+                <select class="form-select form-select-sm" id="filterCategory" onchange="filterByCategory()">
+                  <option value="">ทุกหมวดหมู่</option>
+                </select>
+              </div>
+              <div class="d-flex gap-2 align-items-center flex-wrap">
+                <form id="viewDayForm" class="d-flex gap-2 mb-0">
+                  <input type="date" id="viewDate" class="form-control form-control-sm">
+                  <button type="submit" class="btn btn-sm btn-primary">ดู</button>
+                </form>
+                <button onclick="showGrandTotal()" class="btn btn-sm btn-success">ดูผลสรุปรวม</button>
+              </div>
+            </div>
+            <ul class="list-group list-group-flush" id="dailySummaryList">
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">สรุปยอดต่อเดือน</div>
+          <div class="card-body p-0">
+            <div class="p-3">
+              <form id="viewMonthForm" class="d-flex gap-2 mb-2">
+                <input type="month" id="viewMonth" class="form-control form-control-sm">
+                <button type="submit" class="btn btn-sm btn-primary">ดู</button>
+              </form>
+            </div>
+            <ul class="list-group list-group-flush" id="monthlySummaryList">
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="waterAccountPage" class="page-content" style="display:none;">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card border-info shadow-lg">
+          <div class="card-header bg-info text-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <h4 class="mb-0">💧 บัญชีน้ำ</h4>
+              <div class="d-flex gap-2">
+                <button onclick="openAccountEditModal('water')" class="btn btn-sm btn-warning">✏️ Edit</button>
+                <button onclick="showPage('home')" class="btn btn-sm btn-light">← กลับ</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="account-balance text-center mb-4">
+              <div class="row mb-3">
+                <div class="col-12">
+                  <div class="balance-label text-muted">ยอดรวม</div>
+                  <h1 class="balance-amount text-info" id="waterBalance">0.00</h1>
+                  <div class="balance-currency">บาท</div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-6">
+                  <div class="balance-label text-muted small">ทุน</div>
+                  <h5 class="text-danger" id="waterCapital">0.00</h5>
+                  <div class="small text-muted">บาท</div>
+                </div>
+                <div class="col-6">
+                  <div class="balance-label text-muted small">กำไร</div>
+                  <h5 class="text-success" id="waterProfit">0.00</h5>
+                  <div class="small text-muted">บาท</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row text-center mb-4">
+              <div class="col-6 mb-3">
+                <div class="stat-card">
+                  <div class="stat-label">รายรับทั้งหมด</div>
+                  <div class="stat-value text-success" id="waterIncome">0.00</div>
+                </div>
+              </div>
+              <div class="col-6 mb-3">
+                <div class="stat-card">
+                  <div class="stat-label">รายจ่ายทั้งหมด</div>
+                  <div class="stat-value text-danger" id="waterExpense">0.00</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-label">กำไร</div>
+                  <div class="stat-value text-primary" id="waterProfitStat">0.00</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-label">กำไรทั้งหมด</div>
+                  <div class="stat-value text-success" id="waterTotalProfitEver">0.00</div>
+                  <div class="small text-muted mt-1">ถอนไป <span id="waterProfitWithdrawnText" class="text-warning fw-bold">0</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-4 border-primary">
+              <div class="card-header bg-primary text-white py-1">
+                <h6 class="mb-0 small">📊 สรุปยอดทั้งหมด <span id="waterSummaryDateRange">(0 วัน)</span></h6>
+                <small style="font-size: 0.65rem;" id="waterSummaryDateDetail">-</small>
+              </div>
+              <div class="card-body p-2">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>1. เงินเข้ารวมทั้งหมด</span>
+                    <span class="fw-bold text-success" id="waterSummaryTotalIncome">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>2. ทุนรวมทั้งหมด</span>
+                    <span class="fw-bold text-danger" id="waterSummaryTotalCapital">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>3. กำไรรวมทั้งหมด</span>
+                    <span class="fw-bold text-success" id="waterSummaryTotalProfit">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>4. ถอนกำไรออกไปแล้วทั้งหมด</span>
+                    <span class="fw-bold text-warning" id="waterSummaryProfitWithdrawn">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>5. ดึงเงินออกไปแล้วทั้งหมด</span>
+                    <span class="fw-bold text-danger" id="waterSummaryMoneyWithdrawn">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small border-bottom-0">
+                    <span>6. ยอดเงินที่ต้องคืนทั้งหมด</span>
+                    <span class="fw-bold text-info" id="waterSummaryMustReturn">0.00 บาท</span>
+                  </div>
+                </div>
+                <hr class="my-2">
+                <div class="text-center">
+                  <div class="text-muted mb-1 small">สรุป</div>
+                  <h5 class="text-primary mb-0" id="waterSummaryFinal">0.00 บาท</h5>
+                  <small class="text-muted" style="font-size: 0.7rem;">ยอดคงเหลือสุทธิ</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 mb-4">
+              <button onclick="addMoneyToAccount('water')" class="btn btn-success btn-lg">+ ฝากเงินเข้าบัญชี</button>
+              <button onclick="withdrawMoneyFromAccount('water')" class="btn btn-danger btn-lg">- ดึงเงินออก</button>
+              <button onclick="withdrawProfitFromAccount('water')" class="btn btn-warning btn-lg">💰 ถอนกำไร</button>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-header">
+                <h6 class="mb-0">ประวัติรายการทั้งหมด</h6>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>วันที่</th>
+                        <th>รายการ</th>
+                        <th class="text-end">จำนวนเงิน</th>
+                        <th class="text-end">กำไร</th>
+                        <th class="text-end">ยอดคงเหลือ</th>
+                      </tr>
+                    </thead>
+                    <tbody id="waterTransactionList">
+                      <tr>
+                        <td colspan="5" class="text-center text-muted">ยังไม่มีรายการ</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-danger">
+              <div class="card-header bg-danger text-white">
+                <h6 class="mb-0">💸 ประวัติการดึงเงินออก</h6>
+              </div>
+              <div class="card-body p-0">
+                <div class="p-3 bg-light border-bottom">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">ดึงออกไปทั้งหมด:</span>
+                    <h5 class="text-danger mb-0">-<span id="waterTotalWithdraw">0.00</span> บาท</h5>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover table-sm mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>วันที่</th>
+                        <th>รายละเอียด</th>
+                        <th class="text-end">จำนวนเงิน</th>
+                        <th class="text-end">จัดการ</th>
+                      </tr>
+                    </thead>
+                    <tbody id="waterWithdrawList">
+                      <tr>
+                        <td colspan="4" class="text-center text-muted">ยังไม่มีรายการดึงเงินออก</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="shrimpAccountPage" class="page-content" style="display:none;">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card border-warning shadow-lg">
+          <div class="card-header bg-warning text-dark">
+            <div class="d-flex justify-content-between align-items-center">
+              <h4 class="mb-0">🦐 บัญชีกุ้ง</h4>
+              <div class="d-flex gap-2">
+                <button onclick="openAccountEditModal('shrimp')" class="btn btn-sm btn-info text-white">✏️ Edit</button>
+                <button onclick="showPage('home')" class="btn btn-sm btn-dark">← กลับ</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="account-balance text-center mb-4">
+              <div class="row mb-3">
+                <div class="col-12">
+                  <div class="balance-label text-muted">ยอดรวม</div>
+                  <h1 class="balance-amount text-warning" id="shrimpBalance">0.00</h1>
+                  <div class="balance-currency">บาท</div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-6">
+                  <div class="balance-label text-muted small">ทุน</div>
+                  <h5 class="text-danger" id="shrimpCapital">0.00</h5>
+                  <div class="small text-muted">บาท</div>
+                </div>
+                <div class="col-6">
+                  <div class="balance-label text-muted small">กำไร</div>
+                  <h5 class="text-success" id="shrimpProfit">0.00</h5>
+                  <div class="small text-muted">บาท</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row text-center mb-4">
+              <div class="col-6 mb-3">
+                <div class="stat-card">
+                  <div class="stat-label">รายรับทั้งหมด</div>
+                  <div class="stat-value text-success" id="shrimpIncome">0.00</div>
+                </div>
+              </div>
+              <div class="col-6 mb-3">
+                <div class="stat-card">
+                  <div class="stat-label">รายจ่ายทั้งหมด</div>
+                  <div class="stat-value text-danger" id="shrimpExpense">0.00</div>
+                </div>
+              </div>
+              <div class="col-6 mb-3">
+                <div class="stat-card">
+                  <div class="stat-label">กำไร</div>
+                  <div class="stat-value text-primary" id="shrimpProfitStat">0.00</div>
+                </div>
+              </div>
+              <div class="col-6 mb-3">
+                <div class="stat-card">
+                  <div class="stat-label">กำไรทั้งหมด</div>
+                  <div class="stat-value text-success" id="shrimpTotalProfitEver">0.00</div>
+                  <div class="small text-muted mt-1">ถอนไป <span id="shrimpProfitWithdrawnText" class="text-warning fw-bold">0</span></div>
+                </div>
+              </div>
+              <div class="col-12 mb-3">
+                <div class="stat-card">
+                  <div class="stat-label">สต็อคคงเหลือ</div>
+                  <div class="stat-value text-info"><span id="shrimpStockKg">0.00/0.00</span> <small class="text-muted">kg</small></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-4 border-primary">
+              <div class="card-header bg-primary text-white py-1">
+                <h6 class="mb-0 small">📊 สรุปยอดทั้งหมด <span id="shrimpSummaryDateRange">(0 วัน)</span></h6>
+                <small style="font-size: 0.65rem;" id="shrimpSummaryDateDetail">-</small>
+              </div>
+              <div class="card-body p-2">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>1. เงินเข้ารวมทั้งหมด</span>
+                    <span class="fw-bold text-success" id="shrimpSummaryTotalIncome">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>2. ทุนรวมทั้งหมด</span>
+                    <span class="fw-bold text-danger" id="shrimpSummaryTotalCapital">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>3. กำไรรวมทั้งหมด</span>
+                    <span class="fw-bold text-success" id="shrimpSummaryTotalProfit">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>4. ถอนกำไรออกไปแล้วทั้งหมด</span>
+                    <span class="fw-bold text-warning" id="shrimpSummaryProfitWithdrawn">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small">
+                    <span>5. ดึงเงินออกไปแล้วทั้งหมด</span>
+                    <span class="fw-bold text-danger" id="shrimpSummaryMoneyWithdrawn">0.00 บาท</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-1 small border-bottom-0">
+                    <span>6. ยอดเงินที่ต้องคืนทั้งหมด</span>
+                    <span class="fw-bold text-info" id="shrimpSummaryMustReturn">0.00 บาท</span>
+                  </div>
+                </div>
+                <hr class="my-2">
+                <div class="text-center">
+                  <div class="text-muted mb-1 small">สรุป</div>
+                  <h5 class="text-primary mb-0" id="shrimpSummaryFinal">0.00 บาท</h5>
+                  <small class="text-muted" style="font-size: 0.7rem;">ยอดคงเหลือสุทธิ</small>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card mb-4 border-success">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h6 class="mb-0 text-success">📊 ความคืบหน้าการขาย</h6>
+                  <div class="d-flex align-items-center gap-2">
+                    <small class="text-muted"><span id="shrimpSalesCollected">0</span> / <span id="shrimpTotalGoal">0</span> บาท</small>
+                    <button onclick="showShrimpStockInfo();" class="btn btn-sm btn-info" style="padding: 2px 8px; font-size: 0.7rem; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">ℹ️</button>
+                  </div>
+                </div>
+                <div class="progress" style="height: 25px;">
+                  <div id="shrimpSalesProgress" class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <span id="shrimpProgressPercent">0%</span>
+                  </div>
+                </div>
+                <div class="text-center mt-2">
+                  <div class="text-danger fw-bold mb-1">เหลือต้องตาม <span id="shrimpRemainingAmountDisplay">0</span> บาท</div>
+                  <small class="text-muted">ขายไป <span id="shrimpSoldKg" class="fw-bold text-success">0</span> kg จาก <span id="shrimpTotalStockKg" class="fw-bold">0</span> kg</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 mb-4">
+              <button onclick="addMoneyToAccount('shrimp')" class="btn btn-success btn-lg">+ ฝากเงินเข้าบัญชี</button>
+              <button onclick="withdrawMoneyFromAccount('shrimp')" class="btn btn-danger btn-lg">- ดึงเงินออก</button>
+              <button onclick="withdrawProfitFromAccount('shrimp')" class="btn btn-warning btn-lg">💰 ถอนกำไร</button>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-header">
+                <h6 class="mb-0">ประวัติรายการทั้งหมด</h6>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>วันที่</th>
+                        <th>รายการ</th>
+                        <th class="text-end">จำนวนเงิน</th>
+                        <th class="text-end">กำไร</th>
+                        <th class="text-end">kg</th>
+                        <th class="text-end">ยอดคงเหลือ</th>
+                      </tr>
+                    </thead>
+                    <tbody id="shrimpTransactionList">
+                      <tr>
+                        <td colspan="6" class="text-center text-muted">ยังไม่มีรายการ</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-danger">
+              <div class="card-header bg-danger text-white">
+                <h6 class="mb-0">💸 ประวัติการดึงเงินออก</h6>
+              </div>
+              <div class="card-body p-0">
+                <div class="p-3 bg-light border-bottom">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">ดึงออกไปทั้งหมด:</span>
+                    <h5 class="text-danger mb-0">-<span id="shrimpTotalWithdraw">0.00</span> บาท</h5>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover table-sm mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>วันที่</th>
+                        <th>รายละเอียด</th>
+                        <th class="text-end">จำนวนเงิน</th>
+                        <th class="text-end">จัดการ</th>
+                      </tr>
+                    </thead>
+                    <tbody id="shrimpWithdrawList">
+                      <tr>
+                        <td colspan="4" class="text-center text-muted">ยังไม่มีรายการดึงเงินออก</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rentGoalPage" class="page-content" style="display:none;">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card border-primary shadow-lg">
+          <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <h4 class="mb-0">🏠 ระบบเก็บเงินค่าที่</h4>
+              <button onclick="showPage('home')" class="btn btn-sm btn-light">← กลับ</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="text-center mb-4">
+              <div class="mb-3">
+                <small class="text-muted">เป้าหมาย</small>
+                <h2 class="text-primary" id="rentGoal">0</h2>
+                <small class="text-muted">บาท</small>
+              </div>
+              <div class="mb-3">
+                <small class="text-muted">เก็บได้แล้ว</small>
+                <h1 class="text-success" id="rentSaved">0</h1>
+                <small class="text-muted">บาท</small>
+              </div>
+              <div class="progress" style="height: 30px;">
+                <div id="rentProgress" class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+              </div>
+              <small class="text-muted mt-2 d-block"><span id="rentPercent">0</span>% บรรลุเป้าหมาย</small>
+              <div class="mt-3">
+                <small class="text-muted">เหลืออีก</small>
+                <h3 class="text-danger" id="rentRemaining">0</h3>
+                <small class="text-muted">บาท</small>
+              </div>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">⚙️ ตั้งค่าเป้าหมาย</h6>
+                <button onclick="resetRentGoal()" class="btn btn-sm btn-danger">🔄 Reset All</button>
+              </div>
+              <div class="card-body">
+                <form id="rentGoalForm">
+                  <div class="mb-3">
+                    <label class="form-label">เป้าหมายค่าที่ (บาท)</label>
+                    <input type="number" step="0.01" id="rentGoalInput" class="form-control form-control-lg" placeholder="10000" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">บันทึกเป้าหมาย</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-header bg-info text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h6 class="mb-0">📅 ปฏิทินเดือนนี้</h6>
+                  <span id="calendarCurrentMonth" class="badge bg-light text-dark"></span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="mb-3 text-center">
+                  <div class="alert alert-info mb-2">
+                    <strong>วันที่ปัจจุบัน:</strong> <span id="calendarToday"></span>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-4">
+                      <small class="text-muted">วันที่ผ่านมา</small>
+                      <h5 class="text-success mb-0" id="daysPassed">0</h5>
+                      <small>วัน</small>
+                    </div>
+                    <div class="col-4">
+                      <small class="text-muted">เป้าต่อวัน</small>
+                      <h5 class="text-primary mb-0" id="dailyGoal">0</h5>
+                      <small>บาท</small>
+                    </div>
+                    <div class="col-4">
+                      <small class="text-muted">เหลืออีก</small>
+                      <h5 class="text-danger mb-0" id="daysRemaining">0</h5>
+                      <small>วัน</small>
+                    </div>
+                  </div>
+                  <div class="alert mb-2" id="todayStatus" style="display:none;">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span><strong>สถานะวันนี้:</strong> <span id="todayStatusText"></span></span>
+                      <span id="todayStatusIcon"></span>
+                    </div>
+                    <small>เก็บได้: <strong id="todayAmount">0</strong> บาท</small>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-bordered table-sm text-center" id="calendarTable">
+                    <thead class="table-light">
+                      <tr>
+                        <th>อา</th>
+                        <th>จ</th>
+                        <th>อ</th>
+                        <th>พ</th>
+                        <th>พฤ</th>
+                        <th>ศ</th>
+                        <th>ส</th>
+                      </tr>
+                    </thead>
+                    <tbody id="calendarBody">
+                    </tbody>
+                  </table>
+                </div>
+                <div class="d-flex gap-3 justify-content-center mt-2">
+                  <small><span class="badge bg-success">■</span> วันที่ผ่านมาแล้ว</small>
+                  <small><span class="badge bg-primary">■</span> วันนี้</small>
+                  <small><span class="badge bg-light text-dark">■</span> วันที่เหลือ</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-header bg-light">
+                <h6 class="mb-0">💰 เพิ่มเงิน</h6>
+              </div>
+              <div class="card-body">
+                <form id="addRentMoneyForm">
+                  <div class="mb-3">
+                    <label class="form-label">จำนวนเงินที่ต้องการเพิ่ม (บาท)</label>
+                    <input type="number" step="0.01" id="rentAmountInput" class="form-control form-control-lg" placeholder="0.00" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">หมายเหตุ (ไม่บังคับ)</label>
+                    <input type="text" id="rentNoteInput" class="form-control" placeholder="เช่น: เพิ่มจากกำไรบัญชีน้ำ">
+                  </div>
+                  <button type="submit" class="btn btn-success w-100 btn-lg">+ เพิ่มเงิน</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-header bg-danger text-white">
+                <h6 class="mb-0">💸 ถอนเงิน</h6>
+              </div>
+              <div class="card-body">
+                <form id="withdrawRentMoneyForm">
+                  <div class="mb-3">
+                    <label class="form-label">จำนวนเงินที่ต้องการถอน (บาท)</label>
+                    <input type="number" step="0.01" id="rentWithdrawAmountInput" class="form-control form-control-lg" placeholder="0.00" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">รายการ (ไปไหน)</label>
+                    <input type="text" id="rentWithdrawNoteInput" class="form-control" placeholder="เช่น: ชำระค่าไฟฟ้า" required>
+                  </div>
+                  <button type="submit" class="btn btn-danger w-100 btn-lg">- ถอนเงิน</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-lg-4">
+                <div class="card mb-3 border-info">
+                  <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">💧 จากบัญชีน้ำ</h6>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-hover table-sm mb-0">
+                        <thead class="table-light">
+                          <tr>
+                            <th>วันที่</th>
+                            <th>จำนวนเงิน</th>
+                            <th class="text-end">จัดการ</th>
+                          </tr>
+                        </thead>
+                        <tbody id="rentHistoryWaterList">
+                          <tr>
+                            <td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="card mb-3 border-warning">
+                  <div class="card-header bg-warning text-dark">
+                    <h6 class="mb-0">🦐 กุ้ง</h6>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-hover table-sm mb-0">
+                        <thead class="table-light">
+                          <tr>
+                            <th>วันที่</th>
+                            <th>จำนวนเงิน</th>
+                            <th class="text-end">จัดการ</th>
+                          </tr>
+                        </thead>
+                        <tbody id="rentHistoryShrimpList">
+                          <tr>
+                            <td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="card mb-3 border-secondary">
+                  <div class="card-header bg-secondary text-white">
+                    <h6 class="mb-0">📋 เหตุอื่น / ไม่ระบุ</h6>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-hover table-sm mb-0">
+                        <thead class="table-light">
+                          <tr>
+                            <th>วันที่</th>
+                            <th>จำนวนเงิน</th>
+                            <th class="text-end">จัดการ</th>
+                          </tr>
+                        </thead>
+                        <tbody id="rentHistoryOtherList">
+                          <tr>
+                            <td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mt-4 border-danger">
+              <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">💸 รายการดึงเงินออก (ยืมเงิน)</h5>
+              </div>
+              <div class="card-body">
+                <p class="text-muted small mb-3">แสดงรายการเงินที่ดึงออกจากบัญชี (เหมือนการยืมเงิน) แยกตามประเภท</p>
+                <div class="row">
+                  <div class="col-lg-4">
+                    <div class="card mb-3 border-info">
+                      <div class="card-header bg-info text-white">
+                        <h6 class="mb-0">💧 ดึงจากบัญชีน้ำ</h6>
+                      </div>
+                      <div class="card-body p-0">
+                        <div class="table-responsive">
+                          <table class="table table-hover table-sm mb-0">
+                            <thead class="table-light">
+                              <tr>
+                                <th>วันที่</th>
+                                <th>จำนวนเงิน</th>
+                                <th>หมายเหตุ</th>
+                                <th class="text-end">จัดการ</th>
+                              </tr>
+                            </thead>
+                            <tbody id="withdrawHistoryWaterList">
+                              <tr>
+                                <td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <div class="p-2 bg-light text-center">
+                          <strong>รวมดึงออกแล้ว: </strong>
+                          <span class="text-danger fw-bold" id="totalWithdrawWater">0.00</span> บาท
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                    <div class="card mb-3 border-warning">
+                      <div class="card-header bg-warning text-dark">
+                        <h6 class="mb-0">🦐 ดึงจากบัญชีกุ้ง</h6>
+                      </div>
+                      <div class="card-body p-0">
+                        <div class="table-responsive">
+                          <table class="table table-hover table-sm mb-0">
+                            <thead class="table-light">
+                              <tr>
+                                <th>วันที่</th>
+                                <th>จำนวนเงิน</th>
+                                <th>หมายเหตุ</th>
+                                <th class="text-end">จัดการ</th>
+                              </tr>
+                            </thead>
+                            <tbody id="withdrawHistoryShrimpList">
+                              <tr>
+                                <td colspan="4" class="text-center text-muted">ยังไม่มีรายการ</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <div class="p-2 bg-light text-center">
+                          <strong>รวมดึงออกแล้ว: </strong>
+                          <span class="text-danger fw-bold" id="totalWithdrawShrimp">0.00</span> บาท
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                    <div class="card mb-3 border-secondary">
+                      <div class="card-header bg-secondary text-white">
+                        <h6 class="mb-0">📋 รวมทั้งหมด</h6>
+                      </div>
+                      <div class="card-body text-center">
+                        <div class="mb-3">
+                          <small class="text-muted d-block">รวมดึงออกจากน้ำ</small>
+                          <h5 class="text-info mb-0" id="summaryWithdrawWater">0.00</h5>
+                          <small class="text-muted">บาท</small>
+                        </div>
+                        <div class="mb-3">
+                          <small class="text-muted d-block">รวมดึงออกจากกุ้ง</small>
+                          <h5 class="text-warning mb-0" id="summaryWithdrawShrimp">0.00</h5>
+                          <small class="text-muted">บาท</small>
+                        </div>
+                        <hr>
+                        <div>
+                          <small class="text-muted d-block">รวมดึงออกทั้งหมด</small>
+                          <h4 class="text-danger mb-0" id="totalWithdrawAll">0.00</h4>
+                          <small class="text-muted">บาท</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="floatingNotification" class="floating-notification">
+  <span id="notificationText"></span>
+</div>
+
+<div id="floatingConfirm" class="floating-confirm">
+  <div class="floating-confirm-content">
+    <div class="floating-confirm-message" id="floatingConfirmMessage">ต้องการดำเนินการต่อหรือไม่?</div>
+    <div class="floating-confirm-buttons">
+      <button class="btn btn-secondary btn-sm" id="floatingConfirmCancel">ยกเลิก</button>
+      <button class="btn btn-success btn-sm" id="floatingConfirmOk">ตกลง</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmModal" class="confirm-modal">
+  <div class="confirm-overlay"></div>
+  <div class="confirm-dialog">
+    <div class="confirm-header">ยืนยันการลบ</div>
+    <div class="confirm-body" id="confirmMessage">คุณแน่ใจที่จะลบรายการนี้หรือไม่?</div>
+    <div class="confirm-footer">
+      <button class="btn btn-secondary" id="confirmCancel">ยกเลิก</button>
+      <button class="btn btn-danger" id="confirmOk">ตกลง</button>
+    </div>
+  </div>
+</div>
+
+<div id="accountEditModal" class="account-edit-modal">
+  <div class="account-edit-overlay" onclick="closeAccountEditModal()"></div>
+  <div class="account-edit-dialog">
+    <div class="account-edit-header">
+      <h5 id="accountEditTitle" class="mb-0">จัดการรายการบัญชี</h5>
+      <button onclick="closeAccountEditModal()" class="btn-close-modal">✕</button>
+    </div>
+    <div class="account-edit-body">
+      <div id="accountEditControls" class="mb-3">
+        <div class="d-flex gap-2 mb-2">
+          <button onclick="showAddTransactionForm()" class="btn btn-success flex-fill">+ เพิ่มรายการใหม่</button>
+          <button onclick="addShrimpStock()" class="btn btn-primary flex-fill" id="btnAddStock">📦 เติมสต็อค</button>
+        </div>
+        <div class="d-flex gap-2">
+          <button onclick="resetAllAccountData()" class="btn btn-danger flex-fill">🔄 Reset All</button>
+          <button onclick="resetAllStock()" class="btn btn-warning flex-fill" id="btnResetStock">🗑️ Reset Stock</button>
+          <button onclick="resetAllAndStock()" class="btn btn-dark flex-fill">💥 All+Stock</button>
+        </div>
+      </div>
+      <div id="addStockFormContainer" style="display:none;" class="mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h6 class="mb-3">เติมสต็อคกุ้ง</h6>
+            <div class="mb-2">
+              <label class="form-label">จำนวน kg</label>
+              <input type="number" step="0.1" id="stockKg" class="form-control" placeholder="15.5" required oninput="updateTotalCapital()">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">ทุนต่อ kg (บาท)</label>
+              <input type="number" step="0.01" id="stockCostPerKg" class="form-control" placeholder="250" required oninput="updateTotalCapital()">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">ราคาขายต่อ kg (บาท)</label>
+              <input type="number" step="0.01" id="stockPricePerKg" class="form-control" placeholder="380" required>
+            </div>
+            
+            <div class="mb-3 mt-3">
+              <label class="form-label fw-bold">ทุนใครบ้าง?</label>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="capitalSourceType" id="capitalSourceOurs" value="ours" checked onchange="toggleCapitalSourceForm()">
+                <label class="form-check-label" for="capitalSourceOurs">
+                  ทุนเราทั้งหมด
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="capitalSourceType" id="capitalSourceMixed" value="mixed" onchange="toggleCapitalSourceForm()">
+                <label class="form-check-label" for="capitalSourceMixed">
+                  มีทุนคนอื่นด้วย
+                </label>
+              </div>
+            </div>
+            
+            <div id="capitalInvestorsContainer" style="display:none;" class="mb-3">
+              <div class="card bg-light">
+                <div class="card-body">
+                  <h6 class="mb-2">รายชื่อนักลงทุน</h6>
+                  <small class="text-muted d-block mb-3">ทุนรวม: <span id="stockTotalCapital" class="fw-bold text-danger">0</span> บาท</small>
+                  
+                  <div id="investorsList" class="mb-2">
+                  </div>
+                  
+                  <div class="input-group input-group-sm mb-2">
+                    <input type="text" id="newInvestorName" class="form-control" placeholder="ชื่อผู้ลงทุน">
+                    <input type="number" id="newInvestorAmount" class="form-control" placeholder="จำนวนเงิน" step="0.01">
+                    <button class="btn btn-primary" type="button" onclick="addInvestorToList()">เพิ่ม</button>
+                  </div>
+                  
+                  <div id="investorSummary" class="mt-2 small">
+                    <div class="text-muted">กรอกรายชื่อผู้ลงทุนข้างบน (ระบบจะใส่ "เรา" อัตโนมัติ)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-success flex-fill" onclick="saveStockItem()">บันทึก</button>
+              <button type="button" class="btn btn-secondary" onclick="hideStockForm()">ยกเลิก</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stockItemsListContainer" style="display:none;" class="mb-3">
+        <div class="card">
+          <div class="card-header">
+            <h6 class="mb-0">รายการสต็อคทั้งหมด</h6>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-sm table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>วันที่</th>
+                    <th class="text-end">kg</th>
+                    <th class="text-end">ทุน/kg</th>
+                    <th class="text-end">ขาย/kg</th>
+                    <th class="text-end">ทุนรวม</th>
+                    <th class="text-end">กำไร</th>
+                    <th class="text-end">คงเหลือ</th>
+                    <th class="text-end">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="stockItemsTableBody">
+                  <tr>
+                    <td colspan="8" class="text-center text-muted">ยังไม่มีรายการสต็อค</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="addTransactionFormContainer" style="display:none;" class="mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h6 class="mb-3" id="addTransactionFormTitle">เพิ่มรายการใหม่</h6>
+            <form id="addTransactionForm">
+              <input type="hidden" id="editTransactionId" value="">
+              <div class="mb-2" id="transactionTypeContainer">
+                <label class="form-label">ประเภท</label>
+                <select id="transactionType" class="form-select" required>
+                  <option value="deposit">ฝากเงิน (+)</option>
+                  <option value="withdraw">ดึงเงินออก (-)</option>
+                  <option value="withdraw_profit">ถอนกำไร (💰)</option>
+                </select>
+              </div>
+              <div class="mb-3" id="paymentTypeContainer" style="display: none;">
+                <label class="form-label">ประเภทเงิน</label>
+                <div class="d-flex gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentType" id="paymentTypeSingle" value="single" checked>
+                    <label class="form-check-label" for="paymentTypeSingle">
+                      ทางเดียว
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentType" id="paymentTypeSplit" value="split">
+                    <label class="form-check-label" for="paymentTypeSplit">
+                      2 ทาง (สด + โอน)
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-2" id="singleAmountContainer">
+                <label class="form-label" id="amountLabel">จำนวนเงิน (บาท)</label>
+                <input type="number" step="0.01" id="transactionAmount" class="form-control" required>
+              </div>
+              <div id="splitAmountContainer" style="display: none;">
+                <div class="mb-2">
+                  <label class="form-label">เงินสด (บาท)</label>
+                  <input type="number" step="0.01" id="cashAmount" class="form-control" value="0">
+                </div>
+                <div class="mb-2">
+                  <label class="form-label">เงินโอน (บาท)</label>
+                  <input type="number" step="0.01" id="transferAmount" class="form-control" value="0">
+                </div>
+                <div class="mb-2">
+                  <label class="form-label text-success fw-bold">รวมทั้งหมด</label>
+                  <input type="text" id="totalAmount" class="form-control fw-bold" readonly disabled>
+                </div>
+              </div>
+              <div class="mb-2" id="profitFieldContainer" style="display: none;">
+                <label class="form-label">กำไร (บาท)</label>
+                <input type="number" step="0.01" id="transactionProfit" class="form-control" value="0">
+              </div>
+              <div class="mb-3" id="kgModeContainer" style="display: none;">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="useKgMode" onchange="toggleKgMode()" checked>
+                  <label class="form-check-label" for="useKgMode">
+                    <strong>ระบุเป็น kg</strong> <small class="text-muted">(คำนวณจากราคาในสต็อค)</small>
+                  </label>
+                </div>
+              </div>
+              <div class="mb-2" id="kgFieldContainer" style="display: none;">
+                <label class="form-label">จำนวน kg</label>
+                <input type="number" step="0.1" id="transactionKg" class="form-control" placeholder="5.5" oninput="calculateFromKg()">
+              </div>
+              <div class="mb-2">
+                <label class="form-label">รายละเอียด</label>
+                <input type="text" id="transactionDescription" class="form-control" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">วันที่</label>
+                <input type="date" id="transactionDate" class="form-control" required>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success flex-fill" id="submitTransactionBtn">บันทึก</button>
+                <button type="button" class="btn btn-secondary" onclick="hideAddTransactionForm()">ยกเลิก</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div id="accountEditTableContainer" class="table-responsive">
+        <table class="table table-sm table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>วันที่</th>
+              <th>รายการ</th>
+              <th class="text-end">จำนวน</th>
+              <th class="text-end">กำไร</th>
+              <th class="text-end">คงเหลือ</th>
+              <th class="text-end">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="accountEditTableBody">
+            <tr>
+              <td colspan="6" class="text-center text-muted">ยังไม่มีรายการ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="withdrawProfitModal" class="confirm-modal">
+  <div class="confirm-overlay" onclick="closeWithdrawProfitModal()"></div>
+  <div class="confirm-dialog" style="max-width: 450px;">
+    <div class="confirm-header bg-warning text-dark">
+      💰 ถอนกำไร
+    </div>
+    <div class="confirm-content" style="padding: 1.25rem;">
+      <div class="mb-3">
+        <div class="alert alert-info mb-3" style="padding: 0.75rem;">
+          <div class="d-flex justify-content-between align-items-center">
+            <span>กำไรคงเหลือ:</span>
+            <strong id="withdrawProfitAvailable">0.00 บาท</strong>
+          </div>
+        </div>
+        
+        <label class="form-label fw-bold">จำนวนเงินที่ต้องการถอน (บาท)</label>
+        <input type="number" id="withdrawProfitAmount" class="form-control form-control-lg mb-3" 
+               placeholder="ระบุจำนวนเงิน" min="0" step="0.01">
+        
+        <label class="form-label fw-bold">เลือกประเภทการถอน</label>
+        <div class="mb-3">
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="withdrawProfitType" 
+                   id="withdrawToRent" value="rent" checked>
+            <label class="form-check-label" for="withdrawToRent">
+              ถอนไปค่าที่ 🏠
+            </label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="withdrawProfitType" 
+                   id="withdrawWithReason" value="reason">
+            <label class="form-check-label" for="withdrawWithReason">
+              ถอนแล้วใส่เหตุผล 📝
+            </label>
+          </div>
+        </div>
+        
+        <div id="withdrawReasonContainer" style="display: none;">
+          <label class="form-label fw-bold">ระบุเหตุผลการถอน</label>
+          <textarea id="withdrawProfitReason" class="form-control" rows="3" 
+                    placeholder="เช่น: ซื้อของใช้ส่วนตัว, จ่ายค่าใช้จ่ายอื่น ฯลฯ"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="confirm-footer">
+      <button onclick="confirmWithdrawProfit()" class="btn btn-warning w-100 mb-2">
+        <strong>ยืนยันถอนกำไร</strong>
+      </button>
+      <button onclick="closeWithdrawProfitModal()" class="btn btn-secondary w-100">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<div id="shrimpStockInfoModal" class="confirm-modal">
+  <div class="confirm-overlay" onclick="closeShrimpStockInfoModal()"></div>
+  <div class="confirm-dialog" style="max-width: 350px;">
+    <div class="confirm-header bg-warning text-dark">
+      🦐 สต็อคกุ้ง
+    </div>
+    <div class="confirm-content" style="padding: 1rem;">
+      <div class="text-center mb-3">
+        <div class="text-muted" style="font-size: 0.9rem; margin-bottom: 0.25rem;">ยอดรวม</div>
+        <div class="fw-bold" style="font-size: 2rem; line-height: 1.2;" id="modalStockTotal">0.00</div>
+        <div class="text-muted" style="font-size: 0.85rem;">บาท</div>
+      </div>
+      <div class="row text-center mb-3">
+        <div class="col-6">
+          <div style="padding: 0.75rem; background: #fff; border: 1px solid #dee2e6; border-radius: 8px;">
+            <div class="text-muted" style="font-size: 0.85rem; margin-bottom: 0.25rem;">ทุน</div>
+            <div class="text-danger fw-bold" style="font-size: 1.25rem;" id="modalStockCapital">0.00</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div style="padding: 0.75rem; background: #fff; border: 1px solid #dee2e6; border-radius: 8px;">
+            <div class="text-muted" style="font-size: 0.85rem; margin-bottom: 0.25rem;">กำไร</div>
+            <div class="text-success fw-bold" style="font-size: 1.25rem;" id="modalStockProfit">0.00</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" style="padding: 0.75rem; background: #fff; border: 1px solid #dee2e6; border-radius: 8px;">
+        <div class="text-muted" style="font-size: 0.85rem; margin-bottom: 0.25rem;">สต็อคคงเหลือ</div>
+        <div class="fw-bold" style="font-size: 1.5rem; line-height: 1.2;">
+          <span id="modalStockKg">0</span>
+        </div>
+        <div class="text-muted" style="font-size: 0.85rem;">kg</div>
+      </div>
+    </div>
+    <div class="confirm-footer">
+      <button onclick="closeShrimpStockInfoModal()" class="btn btn-secondary w-100">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/app.js?v=20251119c"></script>
+
+</body>
+</html>
