@@ -2140,6 +2140,147 @@ document.addEventListener('DOMContentLoaded', function() {
   showPage('home');
 });
 
+function getAllInvestorsFromStocks() {
+  const account = accounts.shrimp;
+  if (!account.stockItems || account.stockItems.length === 0) {
+    return [];
+  }
+  
+  const investorsMap = new Map();
+  
+  account.stockItems.forEach(stock => {
+    if (stock.investors && Array.isArray(stock.investors)) {
+      stock.investors.forEach(inv => {
+        const key = inv.name;
+        if (!investorsMap.has(key)) {
+          investorsMap.set(key, {
+            name: inv.name,
+            totalAmount: 0,
+            collected: 0,
+            isUs: inv.name === 'เรา'
+          });
+        }
+        const investor = investorsMap.get(key);
+        investor.totalAmount += inv.amount || 0;
+        investor.collected += inv.collected || 0;
+      });
+    }
+  });
+  
+  const investors = Array.from(investorsMap.values());
+  
+  investors.sort((a, b) => {
+    if (a.isUs && !b.isUs) return 1;
+    if (!a.isUs && b.isUs) return -1;
+    return 0;
+  });
+  
+  return investors;
+}
+
+function renderInvestorsProgress() {
+  const container = getEl('investorsProgressContainer');
+  const boxesContainer = getEl('investorsProgressBoxes');
+  
+  if (!container || !boxesContainer) return;
+  
+  const investors = getAllInvestorsFromStocks();
+  
+  if (investors.length === 0) {
+    container.style.display = 'none';
+    return;
+  }
+  
+  container.style.display = 'block';
+  
+  let html = '';
+  
+  investors.forEach(inv => {
+    const percent = inv.totalAmount > 0 ? Math.min((inv.collected / inv.totalAmount) * 100, 100) : 0;
+    const remaining = Math.max(0, inv.totalAmount - inv.collected);
+    const isComplete = inv.collected >= inv.totalAmount;
+    
+    const boxClass = inv.isUs ? 'border-primary' : 'border-warning';
+    const progressClass = isComplete ? 'bg-success' : (inv.isUs ? 'bg-primary' : 'bg-warning');
+    const checkmark = isComplete ? '<span class="text-success fs-4">✓</span>' : '';
+    
+    html += `
+      <div class="col-md-6 col-lg-4">
+        <div class="card ${boxClass} h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="mb-0 fw-bold">${inv.name}</h6>
+              ${checkmark}
+            </div>
+            <div class="mb-2">
+              <small class="text-muted">ทุน:</small>
+              <div class="fw-bold text-danger">${formatNumber(inv.totalAmount)} บาท</div>
+            </div>
+            <div class="mb-2">
+              <small class="text-muted">คืนแล้ว:</small>
+              <div class="fw-bold text-success">${formatNumber(inv.collected)} บาท</div>
+            </div>
+            <div class="mb-2">
+              <small class="text-muted">คงเหลือ:</small>
+              <div class="fw-bold text-warning">${formatNumber(remaining)} บาท</div>
+            </div>
+            <div class="progress" style="height: 20px;">
+              <div class="progress-bar ${progressClass} progress-bar-striped ${isComplete ? '' : 'progress-bar-animated'}" 
+                   role="progressbar" 
+                   style="width: ${percent}%;" 
+                   aria-valuenow="${percent}" 
+                   aria-valuemin="0" 
+                   aria-valuemax="100">
+                <small class="fw-bold">${percent.toFixed(1)}%</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+  
+  boxesContainer.innerHTML = html;
+}
+
+function distributeReturnsToInvestors(saleAmount) {
+  const account = accounts.shrimp;
+  if (!account.stockItems || account.stockItems.length === 0) {
+    return;
+  }
+  
+  let remainingAmount = saleAmount;
+  
+  const stocksWithInvestors = account.stockItems.filter(stock => 
+    stock.investors && stock.investors.length > 0
+  ).sort((a, b) => a.id - b.id);
+  
+  for (const stock of stocksWithInvestors) {
+    if (remainingAmount <= 0) break;
+    
+    if (!stock.investors) continue;
+    
+    const investorIndices = stock.investors.map((inv, idx) => ({ inv, idx }))
+      .sort((a, b) => {
+        if (a.inv.name === 'เรา' && b.inv.name !== 'เรา') return 1;
+        if (a.inv.name !== 'เรา' && b.inv.name === 'เรา') return -1;
+        return 0;
+      });
+    
+    for (const { inv, idx } of investorIndices) {
+      if (remainingAmount <= 0) break;
+      
+      const needToReturn = Math.max(0, inv.amount - (inv.collected || 0));
+      
+      if (needToReturn > 0) {
+        const amountToReturn = Math.min(needToReturn, remainingAmount);
+        stock.investors[idx].collected = (stock.investors[idx].collected || 0) + amountToReturn;
+        remainingAmount -= amountToReturn;
+      }
+    }
+  }
+}
+
 function renderAccountPage(accountType) {
   if (!accountType || !accounts[accountType]) return;
   
@@ -2341,6 +2482,8 @@ function renderAccountPage(accountType) {
     if (remainingAmountDisplayEl) {
       remainingAmountDisplayEl.textContent = formatNumber(remainingAmount);
     }
+    
+    renderInvestorsProgress();
   }
   
   const tbody = getEl(`${prefix}TransactionList`);
@@ -3503,6 +3646,16 @@ document.addEventListener('DOMContentLoaded', function() {
       const accountType = currentEditAccountType;
       
       saveAccounts();
+      
+      if (accountType === 'shrimp' && type === 'deposit' && amount > 0) {
+        const capitalPortion = amount - profit;
+        if (capitalPortion > 0) {
+          distributeReturnsToInvestors(capitalPortion);
+          saveAccounts();
+          renderAccountPage('shrimp');
+        }
+      }
+      
       closeAccountEditModal(false);
       
       if (!editId && type === 'withdraw_profit') {
